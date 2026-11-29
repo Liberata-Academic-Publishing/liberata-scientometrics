@@ -30,23 +30,34 @@ The library is designed for research workflows that need reproducible matrix-bas
 
 We recommend using a dedicated virtual environment (`conda`, `venv`, or `uv`).
 
-### Option 1: Conda environment setup
+### Step 1: Create a virtual environment (recommended)
 
 ```bash
+#Using venv
+cd liberata-metrics
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+```bash
+# Using conda
+cd liberata-metrics
 conda create -n liberata python=3.11
 conda activate liberata
 ```
 
-### Option 2: Install from GitHub
+### Step 2: Install Liberata
+
+**For users**: install directly from GitHub:
 
 ```bash
-pip install git+https://github.com/Liberata-Academic-Publishing/liberata-scientometrics
+pip install git+https://github.com/Liberata-Academic-Publishing/liberata-metrics.git
 ```
 
-### Option 3: Local development install
+**For development**: clone and install in editable mode:
 
 ```bash
-git clone https://github.com/Liberata-Academic-Publishing/liberata-scientometrics
+git clone https://github.com/Liberata-Academic-Publishing/liberata-metrics.git
 cd liberata-scientometrics
 pip install -r requirements.txt
 pip install -e .
@@ -112,27 +123,32 @@ Core inputs are sparse matrices plus index mappings:
 - `liberata_metrics.visualizations`: matrix and time-series visual utilities.
 - `liberata_metrics.integrations`: integration helpers (including Supabase paths).
 
+
 ## Local Testing
+For local testing, first stay in the root directory and run
 
-### Generate toy data
-
-Liberata classifies manuscript topics using OpenAlex topics. You can use the included topic mapping data or configure your own settings in `test_scripts/config/matrix_config.yaml`.
-
-```bash
-python test_scripts/matrix_generators_test.py
-```
-
-Generated matrices are written to `test_scripts/output/` in COO format.
-
-### Run metrics tests/scripts
-
-Update `BASE_DIR` in `test_scripts/portfolio_metrics_test.py` to point to a generated output folder, then run:
+### Toy Data Generation
 
 ```bash
-python test_scripts/portfolio_metrics_test.py
+python test_scripts/matrix_generators_test.py   #Run this from root
 ```
 
-Additional runnable scripts are available in `test_scripts/` for market, distribution, system health, and graph metrics.
+The outputted matrices are stored in COO in the ``test_scripts/output/`` directory. To customize the configuration of matrix generation, modify the YAML config file at ``test_scripts/config/matrix_config.yaml``.  
+
+### Testing with Pytest suite
+Update the path names in ``test_scripts/conftest.py`` to point to the appropriate file storing the toy matrices. Then from project root, run
+
+```bash
+pytest
+```
+This will automatically test all metrics.
+
+## Example Use
+To find examples on how to use metrics from the library, run
+```bash
+python examples/generate_and_run_metrics.py
+python examples/time_series.py
+```
 
 ## Documentation
 
@@ -173,7 +189,7 @@ If you use this work in research, please cite the paper and the software:
     title={Liberata Scientometrics: A package for analyzing academic capital flow},
     author={Wang, Hanlin and Saha Choudhury, Arjun and Wang, Derek and Sabath, Anshuman and Roongta, Aarsh and Knittel, Clayton},
     year={2025},
-    url={https://github.com/Liberata-Academic-Publishing/liberata-scientometrics}
+    url={https://github.com/Liberata-Academic-Publishing/liberata-metrics}
 }
 ```
 
@@ -184,4 +200,5 @@ See `LICENSE` for details.
 
 ## Support
 
-- GitHub Issues: https://github.com/Liberata-Academic-Publishing/liberata-scientometrics/issues
+- GitHub Issues: https://github.com/Liberata-Academic-Publishing/liberata-metrics/issues
+- GitHub Discussions: https://github.com/Liberata-Academic-Publishing/liberata-metrics/discussions

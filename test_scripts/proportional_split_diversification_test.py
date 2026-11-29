@@ -1,12 +1,6 @@
 """
 Tests for get_proportional_split and get_diversification_ratio.
 
-Two-tier strategy
------------------
-Small (correctness): 2x5 synthetic matrix with exact hand-computed values.
-Large (invariants):  800x1200 pre-generated matrix; mathematical properties
-                     that hold for any valid capital matrix.
-
 Run all tests:
     pytest test_scripts/proportional_split_diversification_test.py -v
 

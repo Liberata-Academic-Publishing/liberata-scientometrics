@@ -1189,3 +1189,47 @@ def get_time_efficiency(
         return (cap_end - cap_start) / time_period
     
     return (cap_end - cap_start) / float(len(capital_history) - 1)
+
+
+def journal_expected_academic_capital(
+    capital: sparse.spmatrix,
+    manuscript_index_map_subset: Dict[str, int],
+) -> float:
+    """
+    Compute the expected (average) academic capital per manuscript for a
+    journal or other manuscript collection. Replaces the traditional impact
+    factor as Liberata's journal-level metric.
+
+    Implements eq. (53) of the Liberata paper (section 6.13):
+        E(m_J) = Theta_J / |M_J|
+
+    Parameters
+    ----------
+    capital : scipy.sparse.spmatrix
+        Sparse matrix of shape (M, M + 3C) where row i holds the academic
+        capital allocated across contributors for manuscript i.
+    manuscript_index_map_subset : Dict[str, int]
+        Mapping from manuscript identifier to the corresponding row index in
+        `capital`. Defines the set of manuscripts M_J in the journal.
+
+    Returns
+    -------
+    float
+        E(m_J). Returns 0.0 if the mapping is empty.
+
+    Raises
+    ------
+    TypeError
+        If `capital` is not a scipy sparse matrix.
+    """
+    if not sparse.issparse(capital):
+        raise TypeError('Capital matrix must be a scipy sparse matrix')
+
+    rows = np.array(list(manuscript_index_map_subset.values()))
+    if len(rows) == 0:
+        return 0.0
+
+    per_manuscript_capital = np.asarray(capital.tocsr()[rows, :].sum(axis=1)).ravel()
+    total_journal_capital = float(per_manuscript_capital.sum())
+
+    return total_journal_capital / len(rows)

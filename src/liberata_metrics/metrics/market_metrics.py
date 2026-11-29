@@ -5,7 +5,7 @@ import warnings
 
 from liberata_metrics.metrics import get_per_manuscript_cap, mix_by_tag
 from liberata_metrics.metrics.distribution_metrics import hhi_discrepancy, share_splits_inequality
-from liberata_metrics.metrics.portfolio_metrics import allocation_weights, get_volatility, get_expected_returns
+from liberata_metrics.metrics.portfolio_metrics import allocation_weights, get_expected_returns
 from liberata_metrics.utils import sparse_divide
 
 def _time_series_csr(time_series: List[sparse.spmatrix]) -> List[sparse.spmatrix]:
@@ -265,81 +265,6 @@ def compute_risk_premiums(
     
 
     return reviewer_risk_premium, replicator_risk_premium
-
-def compute_utility_function(
-    capital_history: List[sparse.spmatrix],
-    time_history: List[float],
-    contributor_index_map_subset: Dict[str, int],
-    risk_willingness: float
-) -> np.ndarray:
-    """
-    Compute mean-variance utility for a contributor subset over time.
-
-    This function derives expected returns from the provided capital history,
-    estimates volatility over the same history, and combines the two using a
-    standard quadratic utility formulation.
-
-    The computation proceeds in these steps:
-    1. Compute expected returns for the selected contributors using
-    ``get_expected_returns``.
-    2. Compute volatility for the same contributor subset using
-    ``get_volatility``.
-    3. Combine expected return and volatility with the risk willingness
-    coefficient to produce a utility vector.
-
-    Parameters
-    ----------
-    capital_history : List[sparse.spmatrix]
-        Sequence of sparse capital matrices, ordered over time. Each matrix is
-        expected to contain manuscript-by-contributor capital allocations for a
-        single time point.
-    time_history : List[float]
-        Time values corresponding to ``capital_history``. These are passed to
-        ``get_expected_returns`` when computing the expected return series.
-    contributor_index_map_subset : Dict[str, int]
-        Mapping from contributor identifier to the corresponding column index in
-        the capital matrices. Only the contributors in this subset are included
-        in the utility calculation.
-    risk_willingness : float
-        Risk preference coefficient used in the mean-variance utility formula.
-        Larger values penalize volatility more strongly.
-
-    Returns
-    -------
-    np.ndarray
-        A 1D NumPy array containing utility values for the selected
-        contributors. The result is computed as:
-
-        ``utility = expected_returns - 0.5 * risk_willingness * volatility``
-
-    Raises
-    ------
-    ValueError
-        If the input histories are incompatible in length or if the expected
-        return / volatility helpers reject the provided data.
-    TypeError
-        If any history element is not sparse-compatible in a way that the
-        downstream helper functions can process.
-
-    Notes
-    -----
-    - The function assumes the helper routines return aligned vectors for the
-    same contributor subset.
-    - No normalization is performed here beyond the risk-adjusted utility
-    expression.
-    - The returned values are higher when expected returns increase and lower
-    when volatility increases.
-
-    Examples
-    --------
-    >>> utility = compute_utility_function(capital_history, time_history, contributor_index_map_subset, 1.5)
-    >>> utility.shape
-    (n_contributors,)
-    """
-    expected_returns = get_expected_returns(capital_history, time_history, contributor_index_map_subset)
-    volatility = get_volatility(capital_history, contributor_index_map_subset, expected_returns)
-
-    return expected_returns - 0.5 * risk_willingness * volatility
 
 def compute_relative_performance(
     shares: sparse.spmatrix,
@@ -720,6 +645,159 @@ def compute_risk_adjusted_relative_performance(
         if abs(domain_returns) > 1e-10:
             total += alpha / domain_returns
     return total
+
+
+def _col_indices(M: int, total_cols: int, contributor_index_map_subset: Dict[str, int]) -> np.ndarray:
+    """Absolute contributor-column indices, computed from the TRUE manuscript
+    count M of the original (unsliced) capital matrix -- never inferred from
+    the shape of a row-sliced or row-aggregated matrix (see module notes)."""
+    C = total_cols - M
+    num_contributors = C // 3 if C % 3 == 0 else C
+    indices = np.array(list(contributor_index_map_subset.values()))
+    if num_contributors < C:
+        return np.concatenate([
+            M + indices,
+            M + num_contributors + indices,
+            M + 2 * num_contributors + indices,
+        ])
+    return M + indices
+
+
+def _manuscript_capital_scalar(snapshot: sparse.spmatrix, col_idx: np.ndarray, manuscript_index: int) -> float:
+    return float(np.asarray(snapshot.tocsr()[manuscript_index, col_idx].sum()))
+
+
+def _domain_capital_scalar(
+    snapshot: sparse.spmatrix,
+    col_idx: np.ndarray,
+    manuscript_memberships_csr: sparse.spmatrix,
+    manuscript_tags: np.ndarray,
+) -> float:
+    """Total capital across every manuscript sharing at least one tag with
+    the manuscript of interest, aggregated the same way `mix_by_tag` does
+    (tag-membership-weighted sum over manuscript rows)."""
+    tag_rows = manuscript_memberships_csr[manuscript_tags == 1]
+    aggregated = tag_rows @ snapshot.tocsr()
+    total_row = np.asarray(aggregated.sum(axis=0)).ravel()
+    return float(total_row[col_idx].sum())
+
+
+def compute_impact_of_quality_control(
+    capital_history: List[sparse.spmatrix],
+    time_history: List[float],
+    manuscript_memberships: sparse.spmatrix,
+    contributor_index_map_subset: Dict[str, int],
+    manuscript_index: int,
+    event_time: float,
+    delta_t: float,
+) -> float:
+    """
+    Compute the Impact of Quality Control (IQC) for a manuscript around a
+    quality-control event (peer review or replication).
+
+    Implements the UPDATED eq. (52) of the Liberata paper (section 6.12):
+
+        IQC = [Rm(t + dt/2) - Rm(t - dt/2)] / [Rd4(t + dt/2) - Rd4(t - dt/2)]
+
+    where Rm = d(Theta_m)/dt is the manuscript's academic-capital returns
+    series (eq. 34) and Rd4 is the same for the manuscript's D4 field
+    (every manuscript sharing at least one tag with it), both evaluated
+    just after and just before the quality-control event at `event_time`,
+    over a window of width `delta_t` centered on it. Returns series are
+    estimated as finite differences between consecutive `capital_history`
+    snapshots (at each interval's midpoint) and linearly interpolated to
+    the requested times.
+
+    Parameters
+    ----------
+    capital_history : List[scipy.sparse.spmatrix]
+        Chronological list of at least three sparse capital matrices, each
+        of shape (M, M + 3C).
+    time_history : List[float]
+        Time points corresponding to `capital_history`. Must be the same
+        length as `capital_history` and strictly increasing.
+    manuscript_memberships : scipy.sparse.spmatrix
+        Tag-by-manuscript membership matrix, shape (n_tags, M).
+    contributor_index_map_subset : Dict[str, int]
+        Mapping from contributor identifier to column index.
+    manuscript_index : int
+        Row index of the manuscript being evaluated.
+    event_time : float
+        Time t of the quality-control event.
+    delta_t : float
+        Window width; returns are sampled at t - delta_t/2 and t + delta_t/2.
+
+    Returns
+    -------
+    float
+        IQC. Returns NaN if the field's return change over the window is
+        exactly zero (attribution undefined) rather than dividing by zero
+        silently.
+
+    Raises
+    ------
+    ValueError
+        If `capital_history` has fewer than three entries, or if
+        `time_history` is not the same length as `capital_history`.
+
+    Notes
+    -----
+    - Deliberately avoids feeding row-sliced matrices into shape-inferring
+      helpers like `academic_capital` -- doing so (as `_manuscript_capital_history`
+      / `_domain_capital_history` do elsewhere in this module) makes M
+      collapse to 1 and silently mis-locates the contributor column blocks.
+      Column indices here are always computed from each full snapshot's
+      true row count before any row aggregation.
+    - This differs from a prior formulation that compared slopes of returns
+      (an extra derivative); here it is the change in the returns
+      themselves across the event window, normalized by the same change
+      for the field.
+    """
+    if len(capital_history) < 3:
+        raise ValueError(
+            'capital_history must contain at least three entries to '
+            'interpolate returns around the event'
+        )
+    if len(time_history) != len(capital_history):
+        raise ValueError('time_history must have the same length as capital_history')
+
+    memberships_csr = (
+        manuscript_memberships.tocsr()
+        if not sparse.isspmatrix_csr(manuscript_memberships)
+        else manuscript_memberships
+    )
+    manuscript_tags = memberships_csr[:, manuscript_index].toarray().ravel()
+
+    manuscript_caps = []
+    domain_caps = []
+    for snapshot in capital_history:
+        snapshot_csr = snapshot.tocsr()
+        M = snapshot_csr.shape[0]
+        col_idx = _col_indices(M, snapshot_csr.shape[1], contributor_index_map_subset)
+        manuscript_caps.append(_manuscript_capital_scalar(snapshot_csr, col_idx, manuscript_index))
+        domain_caps.append(_domain_capital_scalar(snapshot_csr, col_idx, memberships_csr, manuscript_tags))
+
+    times = np.asarray(time_history, dtype=float)
+    dt = np.diff(times)
+    midpoints = (times[:-1] + times[1:]) / 2.0
+
+    manuscript_returns = np.diff(np.array(manuscript_caps)) / dt
+    domain_returns = np.diff(np.array(domain_caps)) / dt
+
+    t_before = event_time - delta_t / 2
+    t_after = event_time + delta_t / 2
+
+    r_m_before = np.interp(t_before, midpoints, manuscript_returns)
+    r_m_after = np.interp(t_after, midpoints, manuscript_returns)
+    r_d4_before = np.interp(t_before, midpoints, domain_returns)
+    r_d4_after = np.interp(t_after, midpoints, domain_returns)
+
+    delta_m = r_m_after - r_m_before
+    delta_d4 = r_d4_after - r_d4_before
+
+    if delta_d4 == 0:
+        return float('nan')
+    return float(delta_m / delta_d4)
 
 # Removed as duplicates in distribution_metrics.py
 

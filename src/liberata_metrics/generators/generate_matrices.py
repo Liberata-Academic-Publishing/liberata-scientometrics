@@ -324,11 +324,15 @@ def build_capital_matrix(
     shares: sparse.spmatrix
 ) -> sparse.coo_matrix:
     '''computes capital matrix given shares and reference at current time'''
-    ones_M = sparse.csr_matrix(np.ones((references.shape[1], 1))) # M by 1
-    ones_MplusC = sparse.csr_matrix(np.ones((1, shares.shape[1]))) # 1 by M+C
-
-    # convolve
-    capital = sparse.coo_matrix(shares.multiply(references.dot(ones_M).dot(ones_MplusC))) # M by M+C
+    # K = S ⊙ (R·1·1ᵀ): scale each row of shares by that manuscript's citation
+    # row-sum. Implemented as diags(row_sums) @ shares — mathematically
+    # identical to the previous ones-vector outer-product formulation, but
+    # O(nnz) instead of O(nonzero_rows × (M+C)): the sparse outer product
+    # materialized billions of stored entries at corpus scale (M ≈ 4.9M —
+    # observed hanging a 32GB container past its 1h timeout, 2026-08-07),
+    # while this form runs in seconds on the same input.
+    row_sums = np.asarray(references.sum(axis=1)).ravel()  # citations received per manuscript
+    capital = sparse.coo_matrix(sparse.diags(row_sums).dot(shares))  # M by M+C
     return capital
 
 

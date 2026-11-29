@@ -1,0 +1,7 @@
+# Paths withheld from the public mirror (rsync --exclude-from patterns)
+.claude/
+.DS_Store
+venv/
+logs/
+data/
+supabase_test_scripts/

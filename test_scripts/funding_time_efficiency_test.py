@@ -1,12 +1,6 @@
 """
 Tests for get_funding_efficiency and get_time_efficiency.
 
-Two-tier strategy
------------------
-Small (correctness): 2x4 synthetic matrices, hand-computed exact values.
-Large (invariants):  800x1200 pre-generated matrix; scale/monotonicity
-                     properties that hold for any valid capital matrix.
-
 Run all tests:
     pytest test_scripts/funding_time_efficiency_test.py -v
 

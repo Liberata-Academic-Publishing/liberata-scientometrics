@@ -18,7 +18,6 @@ from liberata_metrics.metrics import (
     compute_risk_adjusted_relative_performance,
     compute_risk_premiums,
     compute_sensitivity,
-    compute_utility_function,
 )
 # from liberata_metrics.metrics.distribution_metrics import (
 #     hhi_discrepancy,
@@ -136,18 +135,6 @@ class TestComputeRiskPremiumsCorrectness:
 
         np.testing.assert_allclose(_as_1d(reviewer_risk_premiums), np.array([0.0]))
         np.testing.assert_allclose(_as_1d(replicator_risk_premiums), np.array([0.0]))
-
-
-class TestComputeUtilityFunctionCorrectness:
-    def test_small_exact_utility(self, small_market_params, market_capital_t0, market_capital_t1, market_capital_t2):
-        utility = compute_utility_function(
-            [market_capital_t0, market_capital_t1, market_capital_t2],
-            [0.0, 1.0, 2.0],
-            small_market_params["contributor_map"],
-            risk_willingness=2.0,
-        )
-
-        assert utility == pytest.approx(-4.061552812808831, rel=1e-9)
 
 
 class TestComputeRelativePerformanceCorrectness:
@@ -320,30 +307,6 @@ class TestComputeRiskPremiumsLarge:
         assert replicator_values.size == tag_count
         assert np.isfinite(reviewer_values).all()
         assert np.isfinite(replicator_values).all()
-
-
-@pytest.mark.large
-class TestComputeUtilityFunctionLarge:
-    def test_risk_willingness_monotonicity(self, large_data, large_contributor_subset):
-        capital = large_data.capital
-        history = [capital, capital.multiply(1.2), capital.multiply(0.8)]
-
-        utility_low_risk = compute_utility_function(
-            history,
-            [0.0, 1.0, 2.0],
-            large_contributor_subset,
-            risk_willingness=0.0,
-        )
-        utility_high_risk = compute_utility_function(
-            history,
-            [0.0, 1.0, 2.0],
-            large_contributor_subset,
-            risk_willingness=2.0,
-        )
-
-        assert np.isfinite(utility_low_risk)
-        assert np.isfinite(utility_high_risk)
-        assert utility_high_risk <= utility_low_risk
 
 
 @pytest.mark.large
