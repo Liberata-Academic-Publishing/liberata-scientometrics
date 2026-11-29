@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>liberata_metrics.metrics.graph &#8212; Liberata Scientometrics</title>
+
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=ec13b256" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../../_static/documentation_options.js?v=8a448e45"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/liberata_metrics/metrics/graph';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://www.liberata.info/_modules/liberata_metrics/metrics/graph.html" />
+    <link rel="icon" href="../../../_static/liberata-logo.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/liberata-logo.png" class="logo__image only-light" alt="Liberata Scientometrics"/>
+    <img src="../../../_static/liberata-logo-dark.png" class="logo__image only-dark pst-js-only" alt="Liberata Scientometrics"/>
+  
+  
+    <p class="title logo__title">Liberata Scientometrics</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-internal" href="../../../index.html">
+        Home
+      </a>
+    </li>
+    <li class="nav-item dropdown">
+      <button type="button" class="btn dropdown-toggle nav-link" data-bs-toggle="dropdown" aria-expanded="false">
+        Getting Started
+      </button>
+      <ul class="dropdown-menu">
+        
+        <li>
+          <a class="nav-link dropdown-item" href="../../../getting_started.html#installation">Installation</a>
+        </li>
+        <li>
+          <a class="nav-link dropdown-item" href="../../../getting_started.html#example">Example</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link nav-internal" href="../../../api/index.html">
+        API Reference
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://liberata.info">About Liberata</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://liberata-academic-publishing.github.io/Metrics-Demonstration/">Metrics Demonstration</a>
+    </li>
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Liberata-Academic-Publishing/liberata-metrics" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link nav-internal" href="../../../index.html">
+        Home
+      </a>
+    </li>
+    <li class="nav-item dropdown">
+      <button type="button" class="btn dropdown-toggle nav-link" data-bs-toggle="dropdown" aria-expanded="false">
+        Getting Started
+      </button>
+      <ul class="dropdown-menu">
+        
+        <li>
+          <a class="nav-link dropdown-item" href="../../../getting_started.html#installation">Installation</a>
+        </li>
+        <li>
+          <a class="nav-link dropdown-item" href="../../../getting_started.html#example">Example</a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link nav-internal" href="../../../api/index.html">
+        API Reference
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://liberata.info">About Liberata</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link nav-external" href="https://liberata-academic-publishing.github.io/Metrics-Demonstration/">Metrics Demonstration</a>
+    </li>
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Liberata-Academic-Publishing/liberata-metrics" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">liberata_metrics.metrics.graph</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for liberata_metrics.metrics.graph</h1><div class="highlight"><pre>
+<span></span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">Graph algorithms for liberata</span>
+<span class="sd">&quot;&quot;&quot;</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Tuple</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">sparse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse.linalg</span><span class="w"> </span><span class="kn">import</span> <span class="n">eigsh</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.cluster</span><span class="w"> </span><span class="kn">import</span> <span class="n">KMeans</span>
+
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_bipartite_adjacency</span><span class="p">(</span><span class="n">shares</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">:</span>
+
+    <span class="n">M</span> <span class="o">=</span> <span class="n">shares</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="n">shares</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># M + 3C</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">shares</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()[:,</span> <span class="n">M</span><span class="p">:]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">tocoo</span><span class="p">()</span>  <span class="c1"># (M, 3C)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">B</span><span class="o">.</span><span class="n">row</span><span class="p">,</span> <span class="n">B</span><span class="o">.</span><span class="n">col</span> <span class="o">+</span> <span class="n">M</span><span class="p">])</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">B</span><span class="o">.</span><span class="n">col</span> <span class="o">+</span> <span class="n">M</span><span class="p">,</span> <span class="n">B</span><span class="o">.</span><span class="n">row</span><span class="p">])</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">B</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">B</span><span class="o">.</span><span class="n">data</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">((</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">cols</span><span class="p">)),</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="n">N</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_adjacency_laplacian</span><span class="p">(</span><span class="n">adjacency</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span> <span class="n">normalised</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Build the (optionally symmetric-normalised) Laplacian of an undirected adjacency.&quot;&quot;&quot;</span>
+    <span class="n">G</span> <span class="o">=</span> <span class="n">adjacency</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">degrees</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">normalised</span><span class="p">:</span>
+        <span class="n">degrees</span><span class="p">[</span><span class="n">degrees</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+        <span class="n">d_inv_sqrt</span> <span class="o">=</span> <span class="n">sparse</span><span class="o">.</span><span class="n">diags</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">degrees</span><span class="p">),</span> <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;csr&#39;</span><span class="p">)</span>
+        <span class="n">N</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">sparse</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">N</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;csr&#39;</span><span class="p">)</span> <span class="o">-</span> <span class="n">d_inv_sqrt</span> <span class="o">@</span> <span class="n">G</span> <span class="o">@</span> <span class="n">d_inv_sqrt</span><span class="p">)</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+    <span class="n">D</span> <span class="o">=</span> <span class="n">sparse</span><span class="o">.</span><span class="n">diags</span><span class="p">(</span><span class="n">degrees</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;csr&#39;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">D</span> <span class="o">-</span> <span class="n">G</span><span class="p">)</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_laplacian</span><span class="p">(</span><span class="n">shares</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span> <span class="n">normalised</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">_adjacency_laplacian</span><span class="p">(</span><span class="n">_bipartite_adjacency</span><span class="p">(</span><span class="n">shares</span><span class="p">),</span> <span class="n">normalised</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_spectral_cluster</span><span class="p">(</span>
+    <span class="n">adjacency</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+    <span class="n">n_clusters</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">normalised</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Spectral k-means on the `n_clusters` smallest Laplacian eigenvectors.</span>
+<span class="sd">    Eigenvectors are row-normalised before k-means (Ng–Jordan–Weiss).</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="n">adjacency</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">n_clusters</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">n_clusters</span> <span class="o">&gt;=</span> <span class="n">N</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;n_clusters must satisfy 1 &lt;= n_clusters &lt; N=</span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+
+    <span class="n">L</span> <span class="o">=</span> <span class="n">_adjacency_laplacian</span><span class="p">(</span><span class="n">adjacency</span><span class="p">,</span> <span class="n">normalised</span><span class="p">)</span>
+    <span class="n">eigenvalues</span><span class="p">,</span> <span class="n">eigenvectors</span> <span class="o">=</span> <span class="n">eigsh</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">n_clusters</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s1">&#39;SM&#39;</span><span class="p">)</span>
+    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">eigenvalues</span><span class="p">)</span>
+    <span class="n">eigenvectors</span> <span class="o">=</span> <span class="n">eigenvectors</span><span class="p">[:,</span> <span class="n">order</span><span class="p">]</span>
+
+    <span class="n">norms</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">eigenvectors</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">norms</span><span class="p">[</span><span class="n">norms</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="n">embedding</span> <span class="o">=</span> <span class="n">eigenvectors</span> <span class="o">/</span> <span class="n">norms</span>
+
+    <span class="k">return</span> <span class="n">KMeans</span><span class="p">(</span><span class="n">n_clusters</span><span class="o">=</span><span class="n">n_clusters</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="n">n_init</span><span class="o">=</span><span class="s1">&#39;auto&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">fit_predict</span><span class="p">(</span><span class="n">embedding</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="get_shares_laplacian_spectrum">
+<a class="viewcode-back" href="../../../liberata_metrics.metrics.graph.html#liberata_metrics.metrics.get_shares_laplacian_spectrum">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_shares_laplacian_spectrum</span><span class="p">(</span>
+    <span class="n">shares</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+    <span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+    <span class="n">normalised</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Compute the k smallest eigenvalues and corresponding eigenvectors of the</span>
+<span class="sd">    shares graph Laplacian.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shares : scipy.sparse.spmatrix</span>
+<span class="sd">        Shares matrix of shape (M, M + 3C)</span>
+<span class="sd">    k : int</span>
+<span class="sd">        Number of eigenvalues eigenvector pairs to compute</span>
+<span class="sd">    normalised : bool</span>
+<span class="sd">        If True, use the symmetric normalised Laplacian.</span>
+<span class="sd">        If False (default), use the unnormalised Laplacian.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    eigenvalues : np.ndarray, shape (k,)</span>
+<span class="sd">        Sorted ascending. First value(s) are ~0.</span>
+<span class="sd">    eigenvectors : np.ndarray, shape (M + 3C, k)</span>
+<span class="sd">        Columns are the corresponding eigenvectors. Rows 0..M-1 correspond</span>
+<span class="sd">        to manuscripts; rows M..M+3C-1 correspond to contributors.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If `shares` is not a scipy sparse matrix.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If k &lt; 1 or k &gt;= M + 3C.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">shares</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;Shares matrix must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+    
+    <span class="n">N</span> <span class="o">=</span> <span class="n">shares</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">k</span> <span class="o">&gt;=</span> <span class="n">N</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;k must satisfy 1 &lt;= k &lt; N=</span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s1">, got k=</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+
+    <span class="n">L</span> <span class="o">=</span> <span class="n">_laplacian</span><span class="p">(</span><span class="n">shares</span><span class="p">,</span> <span class="n">normalised</span><span class="p">)</span>
+    <span class="n">eigenvalues</span><span class="p">,</span> <span class="n">eigenvectors</span> <span class="o">=</span> <span class="n">eigsh</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s1">&#39;SM&#39;</span><span class="p">)</span>
+
+    <span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">eigenvalues</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">eigenvalues</span><span class="p">[</span><span class="n">order</span><span class="p">],</span> <span class="n">eigenvectors</span><span class="p">[:,</span> <span class="n">order</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="get_shares_fiedler_value">
+<a class="viewcode-back" href="../../../liberata_metrics.metrics.graph.html#liberata_metrics.metrics.get_shares_fiedler_value">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_shares_fiedler_value</span><span class="p">(</span>
+    <span class="n">shares</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+    <span class="n">normalised</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Return the Fiedler value (second smallest eigenvalue) of the</span>
+<span class="sd">    shares graph Laplacian. A nonzero Fiedler value means the shares graph is connected.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shares : scipy.sparse.spmatrix</span>
+<span class="sd">        Shares matrix of shape (M, M + 3C).</span>
+<span class="sd">    normalised : bool</span>
+<span class="sd">        If True, use the symmetric normalised Laplacian. If False (default),</span>
+<span class="sd">        use the unnormalised Laplacian.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        The fiedler value of the shares graph Laplacian</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If `shares` is not a scipy sparse matrix.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If M + 3C &lt; 2.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">shares</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;Shares matrix must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">shares</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;Need at least 2 nodes to compute the Fiedler value&#39;</span><span class="p">)</span>
+
+    <span class="n">eigenvalues</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">get_shares_laplacian_spectrum</span><span class="p">(</span><span class="n">shares</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">normalised</span><span class="o">=</span><span class="n">normalised</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">eigenvalues</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="get_shares_connected_components">
+<a class="viewcode-back" href="../../../liberata_metrics.metrics.graph.html#liberata_metrics.metrics.get_shares_connected_components">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_shares_connected_components</span><span class="p">(</span>
+    <span class="n">shares</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+    <span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span>
+    <span class="n">normalised</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Estimate the number of connected components in the shares graph by counting</span>
+<span class="sd">    eigenvalues of the Laplacian that are approximately zero.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shares : scipy.sparse.spmatrix</span>
+<span class="sd">        Shares matrix of shape (M, M + 3C).</span>
+<span class="sd">    k : int</span>
+<span class="sd">        Number of smallest eigenvalues to inspect. Should be at least as large</span>
+<span class="sd">        as the expected number of connected components.</span>
+<span class="sd">    normalised : bool</span>
+<span class="sd">        If True, use the symmetric normalised Laplacian. If False (default),</span>
+<span class="sd">        use the unnormalised Laplacian.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int</span>
+<span class="sd">        Number of eigenvalues &lt;= 1e-8, i.e. the estimated number of connected</span>
+<span class="sd">        components.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If `shares` is not a scipy sparse matrix.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; n_components = get_shares_connected_components(shares, k=10)</span>
+<span class="sd">    &gt;&gt;&gt; n_components</span>
+<span class="sd">    2</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">shares</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;Shares matrix must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+
+    <span class="n">eigenvalues</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">get_shares_laplacian_spectrum</span><span class="p">(</span><span class="n">shares</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">normalised</span><span class="o">=</span><span class="n">normalised</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">eigenvalues</span> <span class="o">&lt;=</span> <span class="mf">1e-8</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="get_shares_clusters">
+<a class="viewcode-back" href="../../../liberata_metrics.metrics.graph.html#liberata_metrics.metrics.get_shares_clusters">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_shares_clusters</span><span class="p">(</span>
+    <span class="n">shares</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+    <span class="n">n_clusters</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">normalised</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Cluster nodes of the shares graph using spectral k-means on the k smallest</span>
+<span class="sd">    eigenvectors of the Laplacian. The eigenvectors are row-normalised before k-means.</span>
+
+<span class="sd">    Defaults to the symmetric normalised Laplacian (Ng–Jordan–Weiss), which is</span>
+<span class="sd">    more stable on the bipartite shares graph than the unnormalised Laplacian.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shares : scipy.sparse.spmatrix</span>
+<span class="sd">        Shares matrix of shape (M, M + 3C).</span>
+<span class="sd">    n_clusters : int</span>
+<span class="sd">        Number of clusters. Must satisfy 1 &lt;= n_clusters &lt; M + 3C.</span>
+<span class="sd">    normalised : bool</span>
+<span class="sd">        If True (default), use the normalised Laplacian for the spectral embedding.</span>
+<span class="sd">        If False, use the unnormalised Laplacian.</span>
+<span class="sd">    seed : int, optional</span>
+<span class="sd">        Random seed for k-means initialisation.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    np.ndarray of int, shape (M + 3C,)</span>
+<span class="sd">        Cluster index for each node</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If `shares` is not a scipy sparse matrix.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If n_clusters &lt; 1 or n_clusters &gt;= M + 3C.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">shares</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;Shares matrix must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_spectral_cluster</span><span class="p">(</span>
+        <span class="n">_bipartite_adjacency</span><span class="p">(</span><span class="n">shares</span><span class="p">),</span>
+        <span class="n">n_clusters</span><span class="o">=</span><span class="n">n_clusters</span><span class="p">,</span>
+        <span class="n">normalised</span><span class="o">=</span><span class="n">normalised</span><span class="p">,</span>
+        <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="get_references_clusters">
+<a class="viewcode-back" href="../../../liberata_metrics.metrics.graph.html#liberata_metrics.metrics.get_references_clusters">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_references_clusters</span><span class="p">(</span>
+    <span class="n">references</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+    <span class="n">n_clusters</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">normalised</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Cluster manuscripts in the references graph via spectral community detection.</span>
+
+<span class="sd">    Implements Liberata paper section 4.4: citation networks are DAGs, so the</span>
+<span class="sd">    references graph is first symmetrized as ``G_W + G_W^T``, then partitioned</span>
+<span class="sd">    with the same spectral k-means procedure used on the shares graph.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    references : scipy.sparse.spmatrix</span>
+<span class="sd">        References matrix of shape (M, M). Entry [i, j] is nonzero if</span>
+<span class="sd">        manuscript j cites manuscript i.</span>
+<span class="sd">    n_clusters : int</span>
+<span class="sd">        Number of communities. Must satisfy 1 &lt;= n_clusters &lt; M.</span>
+<span class="sd">    normalised : bool</span>
+<span class="sd">        If True (default), use the normalised Laplacian.</span>
+<span class="sd">        If False, use the unnormalised Laplacian.</span>
+<span class="sd">    seed : int, optional</span>
+<span class="sd">        Random seed for k-means initialisation.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    np.ndarray of int, shape (M,)</span>
+<span class="sd">        Community index for each manuscript.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If `references` is not a scipy sparse matrix.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If n_clusters &lt; 1 or n_clusters &gt;= M.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">references</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;References matrix must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+
+    <span class="n">G</span> <span class="o">=</span> <span class="n">references</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">symmetrized</span> <span class="o">=</span> <span class="p">(</span><span class="n">G</span> <span class="o">+</span> <span class="n">G</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">_spectral_cluster</span><span class="p">(</span>
+        <span class="n">symmetrized</span><span class="p">,</span>
+        <span class="n">n_clusters</span><span class="o">=</span><span class="n">n_clusters</span><span class="p">,</span>
+        <span class="n">normalised</span><span class="o">=</span><span class="n">normalised</span><span class="p">,</span>
+        <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="normalize_citations_by_field_publication_rate">
+<a class="viewcode-back" href="../../../liberata_metrics.metrics.graph.html#liberata_metrics.metrics.normalize_citations_by_field_publication_rate">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">normalize_citations_by_field_publication_rate</span><span class="p">(</span>
+    <span class="n">references</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+    <span class="n">manuscript_memberships</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+    <span class="n">field_publication_rates</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Normalize citation weights by each citing manuscript&#39;s field publication rate.</span>
+
+<span class="sd">    Implements Liberata paper eq. (7):</span>
+<span class="sd">        w&#39; = w / ρ(d₄)</span>
+
+<span class="sd">    Each nonzero entry in column j (citations from manuscript j) is scaled by</span>
+<span class="sd">    ``1 / ρ(d₄(j))``, where ``d₄(j)`` is the primary academic field of manuscript</span>
+<span class="sd">    j taken from ``manuscript_memberships``. Fields with higher publication rates</span>
+<span class="sd">    therefore contribute less credit per citation, equalizing productivity across</span>
+<span class="sd">    fields.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    references : scipy.sparse.spmatrix</span>
+<span class="sd">        Weighted or unweighted references matrix of shape (M, M).</span>
+<span class="sd">        Entry [i, j] is nonzero if manuscript j cites manuscript i.</span>
+<span class="sd">    manuscript_memberships : scipy.sparse.spmatrix</span>
+<span class="sd">        Field-by-manuscript membership matrix of shape (n_fields, M).</span>
+<span class="sd">        For each manuscript column, the first nonzero row is treated as the</span>
+<span class="sd">        primary field. Manuscripts with no membership are left unscaled.</span>
+<span class="sd">    field_publication_rates : np.ndarray</span>
+<span class="sd">        1D array of length n_fields with average publication rates ρ(d₄)</span>
+<span class="sd">        (manuscripts per year per person). Must be strictly positive for every</span>
+<span class="sd">        field that appears as a primary membership.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    scipy.sparse.csr_matrix, shape (M, M)</span>
+<span class="sd">        Field-normalized references matrix.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If `references` or `manuscript_memberships` is not a scipy sparse matrix.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If `field_publication_rates` length does not match the number of field</span>
+<span class="sd">        rows, or if any used rate is non-positive.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">references</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;References matrix must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">manuscript_memberships</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;Manuscript memberships must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+
+    <span class="n">refs</span> <span class="o">=</span> <span class="n">references</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">M</span> <span class="o">=</span> <span class="n">refs</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">memberships</span> <span class="o">=</span> <span class="n">manuscript_memberships</span><span class="o">.</span><span class="n">tocsc</span><span class="p">()</span>
+    <span class="n">n_fields</span> <span class="o">=</span> <span class="n">memberships</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">rates</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">field_publication_rates</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">rates</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">n_fields</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s1">&#39;field_publication_rates length (</span><span class="si">{</span><span class="n">rates</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s1">) must equal &#39;</span>
+            <span class="sa">f</span><span class="s1">&#39;number of fields (</span><span class="si">{</span><span class="n">n_fields</span><span class="si">}</span><span class="s1">)&#39;</span>
+        <span class="p">)</span>
+
+    <span class="n">field_of_manuscript</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">memberships</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])):</span>
+        <span class="n">rows</span> <span class="o">=</span> <span class="n">memberships</span><span class="p">[:,</span> <span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">nonzero</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">field_of_manuscript</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="n">used_fields</span> <span class="o">=</span> <span class="n">field_of_manuscript</span><span class="p">[</span><span class="n">field_of_manuscript</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">used_fields</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">rates</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">used_fields</span><span class="p">)]</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;field_publication_rates must be strictly positive for used fields&#39;</span><span class="p">)</span>
+
+    <span class="n">scale</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">M</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">assigned</span> <span class="o">=</span> <span class="n">field_of_manuscript</span> <span class="o">&gt;=</span> <span class="mi">0</span>
+    <span class="n">scale</span><span class="p">[</span><span class="n">assigned</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">rates</span><span class="p">[</span><span class="n">field_of_manuscript</span><span class="p">[</span><span class="n">assigned</span><span class="p">]]</span>
+
+    <span class="k">return</span> <span class="p">(</span><span class="n">refs</span> <span class="o">@</span> <span class="n">sparse</span><span class="o">.</span><span class="n">diags</span><span class="p">(</span><span class="n">scale</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;csr&#39;</span><span class="p">))</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="get_cross_citation_count">
+<a class="viewcode-back" href="../../../liberata_metrics.metrics.graph.html#liberata_metrics.metrics.get_cross_citation_count">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_cross_citation_count</span><span class="p">(</span>
+    <span class="n">references</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+    <span class="n">group_a</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">group_b</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Count binarized citations between two manuscript groups.</span>
+
+<span class="sd">    Adds the number of nonzero entries in the two cross blocks of the</span>
+<span class="sd">    references matrix: cited manuscripts in one group and citing manuscripts</span>
+<span class="sd">    in the other, then the swap. Entry [i, j] is nonzero if manuscript j</span>
+<span class="sd">    cites manuscript i. Stored weights are ignored, so each citation</span>
+<span class="sd">    contributes 1. Citations that stay inside one group are not counted.</span>
+<span class="sd">    Duplicate indices are ignored. A citation with both ends in the overlap</span>
+<span class="sd">    of the two groups falls in both blocks and is counted twice.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    references : scipy.sparse.spmatrix</span>
+<span class="sd">        References matrix of shape (M, M).</span>
+<span class="sd">    group_a : np.ndarray</span>
+<span class="sd">        Integer indices of manuscripts in the first group.</span>
+<span class="sd">    group_b : np.ndarray</span>
+<span class="sd">        Integer indices of manuscripts in the second group.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    int</span>
+<span class="sd">        Citations from group B to group A, plus citations from group A to</span>
+<span class="sd">        group B.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If `references` is not a scipy sparse matrix.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If `references` is not square, or a group index falls outside</span>
+<span class="sd">        ``[0, M)``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">references</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;References matrix must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">references</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">references</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">references</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;References matrix must be square&#39;</span><span class="p">)</span>
+
+    <span class="n">num_manuscripts</span> <span class="o">=</span> <span class="n">references</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">manuscripts_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">group_a</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+    <span class="n">manuscripts_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">group_b</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+    
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="p">((</span><span class="s1">&#39;group_a&#39;</span><span class="p">,</span> <span class="n">manuscripts_a</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;group_b&#39;</span><span class="p">,</span> <span class="n">manuscripts_b</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="n">group</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">group</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="nb">int</span><span class="p">(</span><span class="n">group</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span> <span class="o">&gt;=</span> <span class="n">num_manuscripts</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1"> indices must lie in [0, </span><span class="si">{</span><span class="n">num_manuscripts</span><span class="si">}</span><span class="s1">)&#39;</span>
+            <span class="p">)</span>
+    <span class="k">if</span> <span class="n">manuscripts_a</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">manuscripts_b</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+
+    <span class="n">coo</span> <span class="o">=</span> <span class="n">references</span><span class="o">.</span><span class="n">tocoo</span><span class="p">()</span>
+    <span class="n">nonzero</span> <span class="o">=</span> <span class="n">coo</span><span class="o">.</span><span class="n">data</span> <span class="o">!=</span> <span class="mi">0</span>
+    <span class="n">cited</span> <span class="o">=</span> <span class="n">coo</span><span class="o">.</span><span class="n">row</span><span class="p">[</span><span class="n">nonzero</span><span class="p">]</span>
+    <span class="n">citing</span> <span class="o">=</span> <span class="n">coo</span><span class="o">.</span><span class="n">col</span><span class="p">[</span><span class="n">nonzero</span><span class="p">]</span>
+    <span class="n">binarized</span> <span class="o">=</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csc_matrix</span><span class="p">(</span>
+        <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">cited</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span> <span class="p">(</span><span class="n">cited</span><span class="p">,</span> <span class="n">citing</span><span class="p">)),</span>
+        <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">num_manuscripts</span><span class="p">,</span> <span class="n">num_manuscripts</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="n">binarized</span><span class="o">.</span><span class="n">sum_duplicates</span><span class="p">()</span>
+
+    <span class="n">in_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">num_manuscripts</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">in_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">num_manuscripts</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+    <span class="n">in_a</span><span class="p">[</span><span class="n">manuscripts_a</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">in_b</span><span class="p">[</span><span class="n">manuscripts_b</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">indptr</span> <span class="o">=</span> <span class="n">binarized</span><span class="o">.</span><span class="n">indptr</span>
+    <span class="n">indices</span> <span class="o">=</span> <span class="n">binarized</span><span class="o">.</span><span class="n">indices</span>
+    <span class="k">for</span> <span class="n">citing_group</span><span class="p">,</span> <span class="n">cited_mask</span> <span class="ow">in</span> <span class="p">((</span><span class="n">manuscripts_b</span><span class="p">,</span> <span class="n">in_a</span><span class="p">),</span> <span class="p">(</span><span class="n">manuscripts_a</span><span class="p">,</span> <span class="n">in_b</span><span class="p">)):</span>
+        <span class="k">for</span> <span class="n">manuscript</span> <span class="ow">in</span> <span class="n">citing_group</span><span class="p">:</span>
+            <span class="n">start</span> <span class="o">=</span> <span class="n">indptr</span><span class="p">[</span><span class="n">manuscript</span><span class="p">]</span>
+            <span class="n">end</span> <span class="o">=</span> <span class="n">indptr</span><span class="p">[</span><span class="n">manuscript</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">start</span> <span class="o">==</span> <span class="n">end</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">count</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">cited_mask</span><span class="p">[</span><span class="n">indices</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]]))</span>
+    <span class="k">return</span> <span class="n">count</span></div>
+
+
+
+<div class="viewcode-block" id="get_references_gram_matrix">
+<a class="viewcode-back" href="../../../liberata_metrics.metrics.graph.html#liberata_metrics.metrics.get_references_gram_matrix">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_references_gram_matrix</span><span class="p">(</span>
+    <span class="n">references</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Compute the Gram matrix of the references graph. For the unweighted references matrix, </span>
+<span class="sd">    entry (i,j) counts the number of references manuscripts i and j have in common.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    references : scipy.sparse.spmatrix</span>
+<span class="sd">        References matrix of shape (M, M).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    scipy.sparse.csr_matrix, shape (M, M)</span>
+<span class="sd">        Gram matrix G^T G. Symmetric, with non-negative entries.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If `references` is not a scipy sparse matrix.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">references</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;References matrix must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+
+    <span class="n">G</span> <span class="o">=</span> <span class="n">references</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">G</span><span class="p">)</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="get_references_transpose_gram_matrix">
+<a class="viewcode-back" href="../../../liberata_metrics.metrics.graph.html#liberata_metrics.metrics.get_references_transpose_gram_matrix">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_references_transpose_gram_matrix</span><span class="p">(</span>
+    <span class="n">references</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Compute the transpose Gram matrix of the references graph. For the unweighted references matrix, </span>
+<span class="sd">    entry (i,j) counts the number of manuscripts that cite both manuscript i and manuscript j</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    references : scipy.sparse.spmatrix</span>
+<span class="sd">        References matrix of shape (M, M). Entry [i, j] is nonzero if</span>
+<span class="sd">        manuscript j cites manuscript i.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    scipy.sparse.csr_matrix, shape (M, M)</span>
+<span class="sd">        Transpose Gram matrix G G^T. Symmetric, with non-negative entries.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If `references` is not a scipy sparse matrix.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">references</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;References matrix must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+
+    <span class="n">G</span> <span class="o">=</span> <span class="n">references</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">G</span> <span class="o">@</span> <span class="n">G</span><span class="o">.</span><span class="n">T</span><span class="p">)</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="get_shares_two_step_graph">
+<a class="viewcode-back" href="../../../liberata_metrics.metrics.graph.html#liberata_metrics.metrics.get_shares_two_step_graph">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_shares_two_step_graph</span><span class="p">(</span>
+    <span class="n">shares</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Compute the two-step shares graph.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shares : scipy.sparse.spmatrix</span>
+<span class="sd">        Shares matrix of shape (M, M + 3C).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    scipy.sparse.csr_matrix, shape (M + 3C, M + 3C)</span>
+<span class="sd">        Two-step graph adjacency matrix G2S = GS^T @ GS.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If `shares` is not a scipy sparse matrix.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">shares</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;Shares matrix must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+
+    <span class="n">GS</span> <span class="o">=</span> <span class="n">_bipartite_adjacency</span><span class="p">(</span><span class="n">shares</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">GS</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">GS</span><span class="p">)</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="get_capital_two_step_graph">
+<a class="viewcode-back" href="../../../liberata_metrics.metrics.graph.html#liberata_metrics.metrics.get_capital_two_step_graph">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_capital_two_step_graph</span><span class="p">(</span>
+    <span class="n">capital</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Compute the two-step capital graph.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    capital : scipy.sparse.spmatrix</span>
+<span class="sd">        Capital matrix of shape (M, M + 3C).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    scipy.sparse.csr_matrix</span>
+<span class="sd">        Two-step capital graph adjacency matrix</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If `capital` is not a scipy sparse matrix.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">capital</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;Capital matrix must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+
+    <span class="n">GK</span> <span class="o">=</span> <span class="n">_bipartite_adjacency</span><span class="p">(</span><span class="n">capital</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">GK</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">GK</span><span class="p">)</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="get_references_power">
+<a class="viewcode-back" href="../../../liberata_metrics.metrics.graph.html#liberata_metrics.metrics.get_references_power">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_references_power</span><span class="p">(</span>
+    <span class="n">references</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Compute the n-th matrix power of the weighted references graph.</span>
+<span class="sd">    This gives gives the academic capital manuscript y contributes to</span>
+<span class="sd">    manuscript x through n step citation chains. Row sums give the </span>
+<span class="sd">    total impact of x on manuscripts n generations later.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    references : scipy.sparse.spmatrix</span>
+<span class="sd">        Weighted references matrix of shape (M, M).</span>
+<span class="sd">    n : int</span>
+<span class="sd">        Number of steps. Must be &gt;= 1.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    scipy.sparse.csr_matrix, shape (M, M)</span>
+<span class="sd">        n-th matrix power of the references graph.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If `references` is not a scipy sparse matrix.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">references</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;References matrix must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+    
+
+    <span class="n">G</span> <span class="o">=</span> <span class="n">references</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">sparse</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">G</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;csr&#39;</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">while</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">&amp;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">@</span> <span class="n">G</span>
+        <span class="n">G</span> <span class="o">=</span> <span class="n">G</span> <span class="o">@</span> <span class="n">G</span>
+        <span class="n">n</span> <span class="o">&gt;&gt;=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="get_references_betweenness_centrality">
+<a class="viewcode-back" href="../../../liberata_metrics.metrics.graph.html#liberata_metrics.metrics.get_references_betweenness_centrality">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_references_betweenness_centrality</span><span class="p">(</span>
+    <span class="n">references</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+    <span class="n">manuscript_index_map</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Compute betweenness centrality over the references graph.</span>
+
+<span class="sd">    Implements eq. (29) of the Liberata paper (section 4.5):</span>
+<span class="sd">        Centrality^btw_y = sum_{y != x != z} SP_{x,z}(y) / SP_{x,z}</span>
+
+<span class="sd">    Uses Brandes&#39; algorithm for directed, unweighted graphs -- eq. (29) is</span>
+<span class="sd">    purely combinatorial over shortest-path counts, so weighted citations</span>
+<span class="sd">    are not used as distances here.</span>
+
+<span class="sd">    Direction convention: entry [i, j] of `references` is nonzero if</span>
+<span class="sd">    manuscript j cites manuscript i (row = cited, column = citing, per</span>
+<span class="sd">    get_references_transpose_gram_matrix&#39;s convention elsewhere in this</span>
+<span class="sd">    module). Betweenness traverses citer -&gt; cited (i.e. along</span>
+<span class="sd">    `references.T`), matching the direction capital/influence propagates</span>
+<span class="sd">    backward through the graph. Pass `references.T` instead if your</span>
+<span class="sd">    convention differs.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    references : scipy.sparse.spmatrix</span>
+<span class="sd">        References matrix of shape (M, M).</span>
+<span class="sd">    manuscript_index_map : Dict[str, int]</span>
+<span class="sd">        Mapping from manuscript identifier to row/column index.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Dict[str, float]</span>
+<span class="sd">        Manuscript identifier -&gt; betweenness centrality score.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If `references` is not a scipy sparse matrix.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">references</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;References matrix must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+
+    <span class="n">adjacency</span> <span class="o">=</span> <span class="n">references</span><span class="o">.</span><span class="n">T</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">adjacency</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">adj_list</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">adjacency</span><span class="o">.</span><span class="n">indices</span><span class="p">[</span><span class="n">adjacency</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span><span class="n">adjacency</span><span class="o">.</span><span class="n">indptr</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]]</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+    <span class="p">]</span>
+
+    <span class="n">centrality</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">sigma</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">sigma</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
+        <span class="n">dist</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+        <span class="n">dist</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">preds</span> <span class="o">=</span> <span class="p">[[]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+        <span class="n">order</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">queue</span> <span class="o">=</span> <span class="n">deque</span><span class="p">([</span><span class="n">s</span><span class="p">])</span>
+        <span class="k">while</span> <span class="n">queue</span><span class="p">:</span>
+            <span class="n">v</span> <span class="o">=</span> <span class="n">queue</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+            <span class="n">order</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">adj_list</span><span class="p">[</span><span class="n">v</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">dist</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">dist</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">=</span> <span class="n">dist</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
+                    <span class="n">queue</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">dist</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">==</span> <span class="n">dist</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="n">sigma</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">+=</span> <span class="n">sigma</span><span class="p">[</span><span class="n">v</span><span class="p">]</span>
+                    <span class="n">preds</span><span class="p">[</span><span class="n">w</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+
+        <span class="n">delta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">order</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">preds</span><span class="p">[</span><span class="n">w</span><span class="p">]:</span>
+                <span class="k">if</span> <span class="n">sigma</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">delta</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="n">sigma</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="o">/</span> <span class="n">sigma</span><span class="p">[</span><span class="n">w</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">delta</span><span class="p">[</span><span class="n">w</span><span class="p">])</span>
+            <span class="k">if</span> <span class="n">w</span> <span class="o">!=</span> <span class="n">s</span><span class="p">:</span>
+                <span class="n">centrality</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">+=</span> <span class="n">delta</span><span class="p">[</span><span class="n">w</span><span class="p">]</span>
+
+    <span class="n">index_to_id</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">manuscript_index_map</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">index_to_id</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span> <span class="nb">float</span><span class="p">(</span><span class="n">centrality</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)}</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_log_kirchhoff_spanning_trees</span><span class="p">(</span><span class="n">adjacency</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+
+    <span class="n">degrees</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">adjacency</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="n">active</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">degrees</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">A_sub</span> <span class="o">=</span> <span class="n">adjacency</span><span class="o">.</span><span class="n">tocsr</span><span class="p">()[</span><span class="n">active</span><span class="p">,</span> <span class="p">:][:,</span> <span class="n">active</span><span class="p">]</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span>
+
+    <span class="c1">#Find the degree matrix</span>
+    <span class="n">d_sub</span> <span class="o">=</span> <span class="n">A_sub</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+    <span class="c1">#Compute Laplacian</span>
+    <span class="n">L</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">d_sub</span><span class="p">)</span> <span class="o">-</span> <span class="n">A_sub</span>
+    
+    <span class="c1">#Compute the 0,0 cofactor</span>
+    <span class="n">cofactor</span> <span class="o">=</span> <span class="n">L</span><span class="p">[</span><span class="mi">1</span><span class="p">:,</span> <span class="mi">1</span><span class="p">:]</span>
+
+    <span class="c1">#Find the log of the determinant</span>
+    <span class="n">_</span><span class="p">,</span> <span class="n">logabsdet</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">slogdet</span><span class="p">(</span><span class="n">cofactor</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">logabsdet</span>
+
+
+<div class="viewcode-block" id="get_spanning_tree_ratio">
+<a class="viewcode-back" href="../../../liberata_metrics.metrics.graph.html#liberata_metrics.metrics.get_spanning_tree_ratio">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_spanning_tree_ratio</span><span class="p">(</span>
+    <span class="n">shares</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Compute the unweighted spanning tree ratio of the shares graph, which is the</span>
+<span class="sd">    ratio of the log of the maximum spanning tree count to the log of the actual count.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shares : scipy.sparse.spmatrix</span>
+<span class="sd">        Shares matrix of shape (M, M + 3C).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        Unweighted spanning tree ratio. Values closer to 1 indicate a denser</span>
+<span class="sd">        collaboration graph.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If `shares` is not a scipy sparse matrix.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">shares</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;Shares matrix must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+
+    <span class="n">M</span> <span class="o">=</span> <span class="n">shares</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">c_total</span> <span class="o">=</span> <span class="n">shares</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">M</span>
+
+    <span class="n">log_tau_c</span> <span class="o">=</span> <span class="p">(</span><span class="n">c_total</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">M</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">M</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">c_total</span><span class="p">)</span>
+
+    <span class="n">A</span> <span class="o">=</span> <span class="n">_bipartite_adjacency</span><span class="p">(</span><span class="n">shares</span><span class="p">)</span>
+    <span class="n">a_bin</span> <span class="o">=</span> <span class="n">A</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">log_tau_k</span> <span class="o">=</span> <span class="n">_log_kirchhoff_spanning_trees</span><span class="p">(</span><span class="n">a_bin</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">log_tau_c</span> <span class="o">/</span> <span class="n">log_tau_k</span></div>
+
+
+
+<div class="viewcode-block" id="get_weighted_spanning_tree_ratio">
+<a class="viewcode-back" href="../../../liberata_metrics.metrics.graph.html#liberata_metrics.metrics.get_weighted_spanning_tree_ratio">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_weighted_spanning_tree_ratio</span><span class="p">(</span>
+    <span class="n">shares</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Compute the weighted spanning tree ratio of the shares graph, which is the</span>
+<span class="sd">    ratio of the log of the maximum weighted spanning tree count to the log of </span>
+<span class="sd">    the actual count of the weighted Laplacian.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shares : scipy.sparse.spmatrix</span>
+<span class="sd">        Shares matrix of shape (M, M + 3C).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        Weighted spanning tree ratio.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If `shares` is not a scipy sparse matrix.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">shares</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;Shares matrix must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+
+    <span class="n">M</span> <span class="o">=</span> <span class="n">shares</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">c_total</span> <span class="o">=</span> <span class="n">shares</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">M</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="n">c_total</span>
+
+    <span class="n">log_tau_cw</span> <span class="o">=</span> <span class="p">(</span><span class="n">M</span> <span class="o">+</span> <span class="n">c_total</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">c_total</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">M</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">M</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">c_total</span><span class="p">)</span>
+
+    <span class="n">A</span> <span class="o">=</span> <span class="n">_bipartite_adjacency</span><span class="p">(</span><span class="n">shares</span><span class="p">)</span>
+    <span class="n">log_tau_kw</span> <span class="o">=</span> <span class="n">_log_kirchhoff_spanning_trees</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">log_tau_cw</span> <span class="o">/</span> <span class="n">log_tau_kw</span></div>
+
+
+
+<div class="viewcode-block" id="get_relative_spanning_tree_ratio">
+<a class="viewcode-back" href="../../../liberata_metrics.metrics.graph.html#liberata_metrics.metrics.get_relative_spanning_tree_ratio">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_relative_spanning_tree_ratio</span><span class="p">(</span>
+    <span class="n">shares</span><span class="p">:</span> <span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Compute the relative spanning tree ratio of the shares graph, which is</span>
+<span class="sd">    the ratio of the weighted spanning tree ratio to the unweighted ratio.</span>
+<span class="sd">    When RSTR &lt; 1, share distributions are more uneven.</span>
+<span class="sd">    RSTR closer to 1 indicates uniform contribution splits.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    shares : scipy.sparse.spmatrix</span>
+<span class="sd">        Shares matrix of shape (M, M + 3C).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    float</span>
+<span class="sd">        Relative spanning tree ratio.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If `shares` is not a scipy sparse matrix.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">shares</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s1">&#39;Shares matrix must be a scipy sparse matrix&#39;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">get_weighted_spanning_tree_ratio</span><span class="p">(</span><span class="n">shares</span><span class="p">)</span> <span class="o">/</span> <span class="n">get_spanning_tree_ratio</span><span class="p">(</span><span class="n">shares</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2025, Liberata.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
